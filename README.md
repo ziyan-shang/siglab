@@ -6,10 +6,7 @@
   <img alt="license" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
-SigLab 是《信息安全概论》课程设计项目「数字签名算法的原理与设计」的配套开源实现。
-项目**不调用任何第三方密码库**，仅使用 Python 标准库从零实现 SM3 杂凑算法、RSA 密钥生成、
-RSASSA-PKCS1-v1_5、RSA-PSS 与 SM2 椭圆曲线数字签名算法，并提供命令行工具、标准测试向量、
-性能评测脚本与实验数据，用于直观理解「消息摘要 → 填充编码 → 模幂 / 椭圆曲线运算 → 验签」的完整链路。
+SigLab 是《信息安全概论》课程设计项目「数字签名算法的原理与设计」的配套开源实现。项目**不调用任何第三方密码库**，仅使用 Python 标准库从零实现 SM3 杂凑算法、RSA 密钥生成、RSASSA-PKCS1-v1_5、RSA-PSS 与 SM2 椭圆曲线数字签名算法，并提供命令行工具、标准测试向量、性能评测脚本与实验数据，用于直观理解「消息摘要 → 填充编码 → 模幂 / 椭圆曲线运算 → 验签」的完整链路。
 
 - 对应报告：[`docs/report.md`](docs/report.md)（课程设计报告原文，含原理推导、安全性分析与测试结果）
 - 使用说明：[`docs/usage.md`](docs/usage.md)
@@ -74,8 +71,7 @@ python siglab_cli.py verify --alg sm2 --key sm2.key.json --in examples/msg.txt -
 [结果] 验签通过：签名与消息、公钥匹配
 ```
 
-把 `examples/msg.txt` 换成 `examples/msg_tampered.txt` 再验签，输出「验签失败：签名与消息不匹配」，
-用于演示签名对消息完整性的保护。
+把 `examples/msg.txt` 换成 `examples/msg_tampered.txt` 再验签，输出「验签失败：签名与消息不匹配」，用于演示签名对消息完整性的保护。
 
 ### 子命令一览
 
@@ -114,8 +110,7 @@ assert siglab.sm2_verify(skp["public"], b"hello siglab", sig2) is True
 
 ## 五、实测性能
 
-实验环境：Intel 12 代酷睿 i5（4 核 8 线程）、16 GB 内存、Windows 11、Python 3.11。
-每项取多次运行的平均值，完整数据见 [`data/results.csv`](data/results.csv)。
+实验环境：Intel 12 代酷睿 i5（4 核 8 线程）、16 GB 内存、Windows 11、Python 3.13.14。每项取多次运行的平均值，完整数据见 [`data/results.csv`](data/results.csv)。
 
 | 算法 | 密钥生成 (ms) | 签名 (ms) | 验签 (ms) | 签名长度 (B) |
 |---|---:|---:|---:|---:|
@@ -141,10 +136,7 @@ assert siglab.sm2_verify(skp["public"], b"hello siglab", sig2) is True
 - **SM2**：`ZA = SM3(ENTL ‖ ID ‖ a ‖ b ‖ xG ‖ yG ‖ xA ‖ yA)`，预处理 `e = SM3(ZA ‖ M)`，签名 `r = (e + x1) mod n`、`s = ((1 + dA)^(-1) · (k − r·dA)) mod n`，验签用 `t = (r + s) mod n` 与点 `sG + tP`；
 - **密钥生成**：RSA 采用 `secrets` 随机源 + 40 轮 Miller-Rabin 概率素性检验，SM2 私钥在 `[1, n−2]` 内均匀随机。
 
-算法流程与公式推导详见 [`docs/report.md`](docs/report.md) 及插图：
-[系统结构](docs/figures/fig3_arch.png) ·
-[PSS 编码](docs/figures/fig4_pss.png) ·
-[SM2 流程](docs/figures/fig4_sm2.png)。
+算法流程与公式推导详见 [`docs/report.md`](docs/report.md) 及插图：[系统结构](docs/figures/fig3_arch.png) ·[PSS 编码](docs/figures/fig4_pss.png) ·[SM2 流程](docs/figures/fig4_sm2.png)。
 
 ## 七、测试与数据
 
@@ -155,8 +147,7 @@ assert siglab.sm2_verify(skp["public"], b"hello siglab", sig2) is True
 | 安全测试 | 篡改消息、篡改签名、错误公钥、错误用户标识、跨算法混用等 17 项用例 | 全部符合预期 |
 | 性能评测 | RSA-1024/2048/3072 + SM2 密钥生成、签名、验签 | 见上表 |
 
-复现方式：`python siglab_cli.py selftest`、`python siglab_cli.py bench`；
-逐条命令输出见 [`data/sample_run.txt`](data/sample_run.txt)。
+复现方式：`python siglab_cli.py selftest`、`python siglab_cli.py bench`；逐条命令输出见 [`data/sample_run.txt`](data/sample_run.txt)。
 
 ## 八、已知限制
 
@@ -167,8 +158,7 @@ assert siglab.sm2_verify(skp["public"], b"hello siglab", sig2) is True
 
 ## 九、许可证
 
-代码以 [MIT License](LICENSE) 发布；文档与插图采用 CC BY 4.0。
-测试用密钥均为一次性演示密钥，不关联任何真实身份或资产。
+代码以 [MIT License](LICENSE) 发布；文档与插图采用 CC BY 4.0。测试用密钥均为一次性演示密钥，不关联任何真实身份或资产。
 
 ## 作者
 
