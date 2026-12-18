@@ -1,0 +1,32 @@
+{
+  "说明": "SM3 标准测试向量取自 GB/T 32905-2016 附录 A；样例为命令行程序真实生成的演示密钥与签名，仅用于验证流程，不可用于生产。",
+  "sm3_vectors": [
+    {
+      "message_utf8": "abc",
+      "message_hex": "616263",
+      "digest_hex": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0"
+    },
+    {
+      "message_utf8": "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd",
+      "message_hex": "61626364616263646162636461626364616263646162636461626364616263646162636461626364616263646162636461626364616263646162636461626364",
+      "digest_hex": "debe9ff92275b8a138604889c18e5a4d6fdb70e5387e5765293dcba39c0c5732"
+    }
+  ],
+  "sample": {
+    "message_file": "样例输入输出/msg.txt",
+    "message_bytes": 122,
+    "message_sha256_hex": "793fdb4a41e26a0450432a72feda87c524d213fab0ff82f3ff541a46ff96ec34",
+    "rsa2048_key_file": "样例输入输出/rsa2048.key.json",
+    "pss_signature_file": "样例输入输出/msg.pss.sig",
+    "pss_signature_hex": "6986b174e2834a4fadd7c4b99455f69b3e8aa72ff4caf339ad760da8b9d374d05aabb79992256a3c60316af5443e08cc86583ff1c051766fd140284c4a5c6c57a1d0dbcca60e11a17ba219176ead8392b0db76d08a474b4b63f232dafd1034868bcaf6de834d5940153c960aff07a7ea4af363f2a9c8a05edcee2a369a9d95435e7ca05191f6cc18288f95040dc020fef5c95df6b667248fc3373c522c567ba609d4ce86ec19064715aa05d021aaa3d088929ccfaa53a2467baaa686abc3d4de8e8fe5e2859cee867facbcac4f7f576d066648b3852bb40b144ec5f891cd59e23ebf48995cc6a791e58204e8cad44db793a638dda30ae781759a0b24823cf8af",
+    "pss_verify_result": true,
+    "v15_signature_file": "样例输入输出/msg.v15.sig",
+    "v15_signature_hex": "5890ac9420b107f2c37bc03c4bed467f087933bbed1d9d17fc26b35446c096afe724c88f476f560d636eaf5e582873bc0e20e0d1a57ecc05deee7e566d9789f909c4c28749857e2e7002a432c178684ebc1c57b8c6be5476ae284b69aba2301f1cfd81ed2670cb73ffff9a5b6802f25058c7a8d46e28b17813f642024105d10d3b0894bd7c2b01b9196513a8e16f926b1dc65e213d0dbbec00c39e45c31dbb9c057d4f35f67ef57357ebbc3a9d37fbedd0e3ef119a52e911b8984bebcaffbb8c573420aab04e64aff92fc88a84c2f8d24fb15827371bd062a85a7254b172819f067cd9a28ffbb48ed06c3c5586caff0634b411be0ca9ec882615c8070aee3a9a",
+    "v15_verify_result": true,
+    "sm2_key_file": "样例输入输出/sm2.key.json",
+    "sm2_signer_id": "1234567812345678",
+    "sm2_signature_file": "样例输入输出/msg.sm2.sig",
+    "sm2_signature_hex": "5290dde2b287bc545631116bdc5d8c6d040b890c4d9fe77a7b64200a1cbb31ab6efe2fa79c2ddbdf533b87ecc55a94336006bf8e943627b091dfd54369c6e1f2",
+    "sm2_verify_result": true
+  }
+}

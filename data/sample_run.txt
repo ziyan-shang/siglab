@@ -1,0 +1,79 @@
+> python siglab_cli.py keygen --alg rsa2048 --out rsa2048.key.json
+已生成 RSA-2048 密钥对，耗时 1972.2 ms
+  模数位数 : 2048 bit
+  公钥指数 e : 65537
+  公钥指纹 : 765E:EB81:D720:F5ED
+  密钥文件 : rsa2048.key.json（含私钥，请注意保管）
+[退出码 0]
+
+> python siglab_cli.py keygen --alg sm2 --out sm2.key.json
+已生成 SM2 密钥对（sm2p256v1），耗时 6.62 ms
+  公钥 x   : 657d5566b537e3915365598645d0c3086f275e88b8dc3040d2efe0d6ca5ad3b4
+  公钥 y   : 295d866758ed7487b4a4a771ed0cf4b3b9823fe5b40b7eb7fddf574d3c226b8f
+  公钥指纹 : 5295:5EEA:0078:658C
+  密钥文件 : sm2.key.json（含私钥，请注意保管）
+[退出码 0]
+
+> python siglab_cli.py sign --alg pss --key rsa2048.key.json --in msg.txt --out msg.pss.sig
+签名算法 : RSA-PSS（SHA-256）
+消息长度 : 122 字节
+签名结果 : 6986b174e2834a4fadd7c4b99455f69b3e8aa72ff4caf339ad760da8b9d374d05aabb79992256a3c60316af5443e08cc86583ff1c051766fd140284c4a5c6c57a1d0dbcca60e11a17ba219176ead8392b0db76d08a474b4b63f232dafd1034868bcaf6de834d5940153c960aff07a7ea4af363f2a9c8a05edcee2a369a9d95435e7ca05191f6cc18288f95040dc020fef5c95df6b667248fc3373c522c567ba609d4ce86ec19064715aa05d021aaa3d088929ccfaa53a2467baaa686abc3d4de8e8fe5e2859cee867facbcac4f7f576d066648b3852bb40b144ec5f891cd59e23ebf48995cc6a791e58204e8cad44db793a638dda30ae781759a0b24823cf8af
+签名长度 : 256 字节，耗时 39.782 ms
+已写入   : msg.pss.sig
+[退出码 0]
+
+> python siglab_cli.py sign --alg v15 --key rsa2048.key.json --in msg.txt --out msg.v15.sig
+签名算法 : RSASSA-PKCS1-v1_5（SHA-256）
+消息长度 : 122 字节
+签名结果 : 5890ac9420b107f2c37bc03c4bed467f087933bbed1d9d17fc26b35446c096afe724c88f476f560d636eaf5e582873bc0e20e0d1a57ecc05deee7e566d9789f909c4c28749857e2e7002a432c178684ebc1c57b8c6be5476ae284b69aba2301f1cfd81ed2670cb73ffff9a5b6802f25058c7a8d46e28b17813f642024105d10d3b0894bd7c2b01b9196513a8e16f926b1dc65e213d0dbbec00c39e45c31dbb9c057d4f35f67ef57357ebbc3a9d37fbedd0e3ef119a52e911b8984bebcaffbb8c573420aab04e64aff92fc88a84c2f8d24fb15827371bd062a85a7254b172819f067cd9a28ffbb48ed06c3c5586caff0634b411be0ca9ec882615c8070aee3a9a
+签名长度 : 256 字节，耗时 38.805 ms
+已写入   : msg.v15.sig
+[退出码 0]
+
+> python siglab_cli.py sign --alg sm2 --key sm2.key.json --in msg.txt --out msg.sm2.sig
+签名算法 : SM2（sm2p256v1 + SM3）
+消息长度 : 122 字节
+签名结果 : 5290dde2b287bc545631116bdc5d8c6d040b890c4d9fe77a7b64200a1cbb31ab6efe2fa79c2ddbdf533b87ecc55a94336006bf8e943627b091dfd54369c6e1f2
+签名长度 : 64 字节，耗时 17.076 ms
+已写入   : msg.sm2.sig
+[退出码 0]
+
+> python siglab_cli.py verify --alg pss --key rsa2048.key.json --in msg.txt --sig msg.pss.sig
+验签算法 : RSA-PSS（SHA-256）
+消息长度 : 122 字节，签名长度 : 256 字节
+验签结果 : 通过（签名有效）
+[退出码 0]
+
+> python siglab_cli.py verify --alg v15 --key rsa2048.key.json --in msg.txt --sig msg.v15.sig
+验签算法 : RSASSA-PKCS1-v1_5（SHA-256）
+消息长度 : 122 字节，签名长度 : 256 字节
+验签结果 : 通过（签名有效）
+[退出码 0]
+
+> python siglab_cli.py verify --alg sm2 --key sm2.key.json --in msg.txt --sig msg.sm2.sig
+验签算法 : SM2（sm2p256v1 + SM3）
+消息长度 : 122 字节，签名长度 : 64 字节
+验签结果 : 通过（签名有效）
+[退出码 0]
+
+> python siglab_cli.py verify --alg pss --key rsa2048.key.json --in msg_tampered.txt --sig msg.pss.sig
+验签算法 : RSA-PSS（SHA-256）
+消息长度 : 122 字节，签名长度 : 256 字节
+验签结果 : 失败（消息或签名被改动，或密钥不匹配）
+[退出码 1]
+
+> python siglab_cli.py keygen --alg sm2 --out sm2_other.key.json
+已生成 SM2 密钥对（sm2p256v1），耗时 7.11 ms
+  公钥 x   : d5f43a52c8a74d8192bb78d0297f2371dcf74fec6e5eaa0a29a17bcd29c8dc34
+  公钥 y   : 4cbbeaca5d7be30a8d3c59eb7df68e747c4df74b79b6999b3be7909347458490
+  公钥指纹 : EEC9:5AE3:7CC7:E0A1
+  密钥文件 : sm2_other.key.json（含私钥，请注意保管）
+[退出码 0]
+
+> python siglab_cli.py verify --alg sm2 --key sm2_other.key.json --in msg.txt --sig msg.sm2.sig
+验签算法 : SM2（sm2p256v1 + SM3）
+消息长度 : 122 字节，签名长度 : 64 字节
+验签结果 : 失败（消息或签名被改动，或密钥不匹配）
+[退出码 1]
+
+说明：倒数第二条命令临时生成另一把 SM2 公钥 sm2_other.key.json 用于验证“公钥不匹配”场景，验签失败（退出码 1）后已删除该临时密钥；msg_tampered.txt 为改动 1 个汉字后的消息，用于复现篡改失败场景。
